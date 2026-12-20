@@ -1,42 +1,409 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muhammad Ibrahim | Portfolio</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Ibrahim — Robotics, PCB Design & Cloud Systems Portfolio</title>
+  <meta name="description" content="Portfolio of Muhammad Ibrahim: custom KiCad PCBs, Arduino robotics, hardened AWS EC2 Docker infrastructure, SlotSync, and Plant4Future.social." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <header>
+  <div class="scroll-progress"></div>
+  <div class="aurora">
+    <div class="aurora-blob b1"></div>
+    <div class="aurora-blob b2"></div>
+    <div class="aurora-blob b3"></div>
+  </div>
+  <div class="bg-grid"></div>
+  <canvas id="bg-canvas"></canvas>
+  <div class="cursor-aura"></div>
+  <div class="navbar-wrap">
     <nav class="navbar">
-      <a href="index.html" class="brand">
-        <img src="images/logo.svg" alt="MI Logo" class="logo">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.svg" alt="MI Logo" />
         <span>Muhammad Ibrahim</span>
       </a>
       <ul class="nav-links">
         <li><a href="index.html" class="active">Home</a></li>
-        <li><a href="about.html">About</a></li>
         <li><a href="projects.html">Projects</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
+      <div class="nav-right">
+        <a class="status-pill" href="#telemetry" title="Live AWS EC2 container health">
+          <span class="pulse-dot"></span>
+          <span data-health-status>CHECKING...</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      </div>
     </nav>
-  </header>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="active">Home</a>
+    <a href="projects.html">Projects</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
 
-  <main class="container">
+  <main>
+    <!-- HERO -->
     <section class="hero">
-      <h1>Hi, I'm Muhammad Ibrahim</h1>
-      <p class="subtitle">BS Robotics &amp; Artificial Intelligence Student | Hardware, Linux &amp; Web Builder</p>
-      <p>
-        I am a 4th-semester BSRAI student at The University of Lahore focused on robotics,
-        embedded electronics, and Linux systems. I enjoy taking ideas from schematic and circuit
-        design all the way to physical prototypes and deployed web applications.
-      </p>
-      <a href="projects.html" class="btn">View My Projects</a>
+      <div class="container hero-grid">
+        <div class="reveal visible">
+          <div class="eyebrow">
+            <span class="pulse-dot"></span>
+            LAHORE, PK • ENGINEERING &amp; CLOUD SYSTEMS
+          </div>
+          <h1 class="hero-title">
+            Building from <span class="gradient-text">bare copper</span> to hardened cloud.
+          </h1>
+          <div class="hero-role">
+            <span class="prompt">&gt;_</span>
+            <span id="typedRole">Engineering &amp; Robotics Builder</span><span class="typed-caret"></span>
+          </div>
+          <p class="hero-desc">
+            I’m <strong>Muhammad Ibrahim</strong>—an engineering and robotics student who bridges physical hardware and production software. From soldering custom KiCad PCBs and programming gesture-controlled robots to launching full-stack web apps inside hardened Docker containers on AWS EC2.
+          </p>
+          <div class="hero-actions">
+            <a href="projects.html" class="btn btn-primary magnetic">Explore Projects →</a>
+            <a href="https://github.com/Ibrahim-Mohal/linux-fundamentals-project-70182043" target="_blank" rel="noopener" class="btn btn-ghost magnetic">GitHub Repo ↗</a>
+            <a href="contact.html" class="btn btn-ghost magnetic">Get in Touch</a>
+          </div>
+          <div class="telemetry-bar" id="telemetry">
+            <div class="tele-chip">HOST: <strong>AWS EC2 t3.micro</strong></div>
+            <div class="tele-chip">STACK: <strong>Docker + Nginx</strong></div>
+            <div class="tele-chip">PING /health.txt: <strong data-health-latency>--ms</strong></div>
+            <div class="tele-chip">SECURITY: <strong>8/8 Hardened</strong></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal visible reveal-delay-1">
+          <div class="portrait-stage">
+            <div class="float-badge fb-1"><span class="dot" style="background:var(--cyan)"></span>AWS EC2 • Ubuntu 26.04</div>
+            <div class="float-badge fb-2"><span class="dot" style="background:var(--emerald)"></span>Docker + Nginx</div>
+            <div class="float-badge fb-3"><span class="dot" style="background:var(--amber)"></span>KiCad 10 PCB</div>
+            <div class="float-badge fb-4"><span class="dot" style="background:var(--indigo)"></span>Arduino Robotics</div>
+            <div class="portrait-ring">
+              <div class="portrait-inner">
+                <img src="assets/ibrahim.jpg" alt="Muhammad Ibrahim Portrait" data-lightbox="assets/ibrahim.jpg" data-title="Muhammad Ibrahim — Engineering & Cloud Systems" style="cursor:zoom-in" />
+                <div class="portrait-caption">
+                  <div>
+                    <div class="pc-name">Muhammad Ibrahim</div>
+                    <div class="pc-loc">Roll #70182043 • Lahore</div>
+                  </div>
+                  <span class="project-tag emerald">Live Build</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFINITE TECH MARQUEE -->
+    <section class="marquee-section" aria-label="Technology Stack">
+      <div class="marquee-track">
+        <div class="marquee-pill"><span>◆</span> Ubuntu 26.04 LTS</div>
+        <div class="marquee-pill"><span>◆</span> AWS EC2</div>
+        <div class="marquee-pill"><span>◆</span> Docker &amp; Nginx Alpine</div>
+        <div class="marquee-pill"><span>◆</span> Bash &amp; Cron Automation</div>
+        <div class="marquee-pill"><span>◆</span> UFW + Fail2Ban + sysctl</div>
+        <div class="marquee-pill"><span>◆</span> KiCad 10 PCB Design</div>
+        <div class="marquee-pill"><span>◆</span> SOLIDWORKS 3D CAD</div>
+        <div class="marquee-pill"><span>◆</span> Arduino Nano &amp; MPU-6050</div>
+        <div class="marquee-pill"><span>◆</span> Python &amp; Kinematics</div>
+        <div class="marquee-pill"><span>◆</span> Git &amp; GitHub CI</div>
+        <div class="marquee-pill"><span>◆</span> Full-Stack Web Apps</div>
+        <!-- Duplicate track for seamless infinite loop -->
+        <div class="marquee-pill"><span>◆</span> Ubuntu 26.04 LTS</div>
+        <div class="marquee-pill"><span>◆</span> AWS EC2</div>
+        <div class="marquee-pill"><span>◆</span> Docker &amp; Nginx Alpine</div>
+        <div class="marquee-pill"><span>◆</span> Bash &amp; Cron Automation</div>
+        <div class="marquee-pill"><span>◆</span> UFW + Fail2Ban + sysctl</div>
+        <div class="marquee-pill"><span>◆</span> KiCad 10 PCB Design</div>
+        <div class="marquee-pill"><span>◆</span> SOLIDWORKS 3D CAD</div>
+        <div class="marquee-pill"><span>◆</span> Arduino Nano &amp; MPU-6050</div>
+        <div class="marquee-pill"><span>◆</span> Python &amp; Kinematics</div>
+        <div class="marquee-pill"><span>◆</span> Git &amp; GitHub CI</div>
+        <div class="marquee-pill"><span>◆</span> Full-Stack Web Apps</div>
+      </div>
+    </section>
+
+    <!-- LIVE METRICS -->
+    <section class="section" style="padding-bottom: 36px;">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="glass-card stat-card reveal" data-tilt>
+            <div class="stat-value" data-count="8" data-suffix="/8">0/8</div>
+            <div class="stat-label">Linux Hardening Controls Verified</div>
+          </div>
+          <div class="glass-card stat-card reveal reveal-delay-1" data-tilt>
+            <div class="stat-value" data-count="20" data-suffix="+">0+</div>
+            <div class="stat-label">Native Trees Planted via Plant4Future</div>
+          </div>
+          <div class="glass-card stat-card reveal reveal-delay-2" data-tilt>
+            <div class="stat-value" data-count="5" data-suffix=" min">0 min</div>
+            <div class="stat-label">Automated Cron Uptime Check Interval</div>
+          </div>
+          <div class="glass-card stat-card reveal reveal-delay-3" data-tilt>
+            <div class="stat-value" data-count="24" data-suffix="V 3A">0V 3A</div>
+            <div class="stat-label">Custom KiCad Variable Power Supply</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS BENTO -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">FEATURED WORK</div>
+            <h2 class="section-title">Web platforms &amp; <span class="gradient-text">real hardware</span>.</h2>
+            <p class="section-sub">Click any preview to inspect full-resolution screenshots, or drag the X-Ray slider on the custom PCB build below.</p>
+          </div>
+          <a href="projects.html" class="btn btn-ghost btn-sm magnetic">View All Projects →</a>
+        </div>
+
+        <div class="projects-bento">
+          <!-- CARD 1: SLOTSYNC -->
+          <article class="glass-card project-card reveal" data-tilt>
+            <div class="browser-frame">
+              <div class="browser-chrome">
+                <div class="chrome-dots"><span></span><span></span><span></span></div>
+                <div class="chrome-url">https://slotsync.fun</div>
+                <button class="chrome-zoom" data-lightbox="assets/slotsync.jpg" data-title="SlotSync (slotsync.fun) — Sports Arena Booking Platform">Expand ⤢</button>
+              </div>
+              <div class="project-media" data-lightbox="assets/slotsync.jpg" data-title="SlotSync (slotsync.fun) — Sports Arena Booking Platform">
+                <img src="assets/slotsync.jpg" alt="SlotSync Web Application Interface" loading="lazy" />
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-tag emerald">Web Application</span>
+                <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--text-muted)">slotsync.fun</span>
+              </div>
+              <h3 class="project-title">SlotSync — Sports Arena Booking</h3>
+              <p class="project-desc">
+                Real-time booking platform for indoor cricket nets, panoramic padel courts, badminton, and FIFA-grade futsal arenas across Lahore, Karachi, and Islamabad—complete with venue discovery, live slot availability, and operator dashboards.
+              </p>
+              <div class="tech-tags">
+                <span>Full-Stack Web</span>
+                <span>Real-Time Slots</span>
+                <span>Venue Portal</span>
+                <span>Product Strategy</span>
+              </div>
+              <div class="project-links">
+                <a href="https://slotsync.fun" target="_blank" rel="noopener" class="btn btn-primary btn-sm magnetic">Visit slotsync.fun ↗</a>
+                <button class="btn btn-ghost btn-sm" data-lightbox="assets/slotsync.jpg" data-title="SlotSync — Sports Arena Booking Platform">Inspect UI</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 2: PLANT4FUTURE -->
+          <article class="glass-card project-card reveal reveal-delay-1" data-tilt>
+            <div class="browser-frame">
+              <div class="browser-chrome">
+                <div class="chrome-dots"><span></span><span></span><span></span></div>
+                <div class="chrome-url">https://plant4future.social</div>
+                <button class="chrome-zoom" data-lightbox="assets/plant4future.jpg" data-title="Plant4Future.social — Lahore Urban Tree-Planting Platform">Expand ⤢</button>
+              </div>
+              <div class="project-media" data-lightbox="assets/plant4future.jpg" data-title="Plant4Future.social — Lahore Urban Tree-Planting Platform">
+                <img src="assets/plant4future.jpg" alt="Plant4Future.social Lahore Pilot Dashboard" loading="lazy" />
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-tag">Civic Tech &amp; Impact</span>
+                <span style="font-family:var(--font-mono);font-size:0.75rem;color:#34d399">20 / 75 Pilot Trees</span>
+              </div>
+              <h3 class="project-title">Plant4Future.social — Cooling Lahore</h3>
+              <p class="project-desc">
+                Grassroots urban-canopy platform born from field interviews and on-site plantation drives across Pine Avenue, LDA Avenue, and Bhoptian. Publishes transparent sapling counts, tree guards, and tree-sponsorship tracking with zero inflated metrics.
+              </p>
+              <div class="tech-tags">
+                <span>Impact Dashboard</span>
+                <span>Tree Sponsorship</span>
+                <span>Lahore Pilot</span>
+                <span>Open Data</span>
+              </div>
+              <div class="project-links">
+                <a href="https://plant4future.social" target="_blank" rel="noopener" class="btn btn-primary btn-sm magnetic">Visit plant4future.social ↗</a>
+                <button class="btn btn-ghost btn-sm" data-lightbox="assets/plant4future.jpg" data-title="Plant4Future.social — Lahore Urban Canopy Platform">Inspect UI</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- CARD 3 (WIDE): INTERACTIVE PCB 3D <-> LAYOUT X-RAY SHOWCASE -->
+          <article class="glass-card project-card wide reveal">
+            <div class="pcb-showcase">
+              <div class="pcb-compare-wrap" data-pcb-compare>
+                <div class="pcb-stage">
+                  <div class="pcb-layer">
+                    <img src="assets/pcb-layout.png" alt="KiCad PCB Copper Routing Layout" />
+                  </div>
+                  <div class="pcb-layer top-layer">
+                    <img src="assets/pcb-3d.png" alt="KiCad 3D Assembled Power Supply PCB Render" />
+                  </div>
+                  <div class="pcb-divider"></div>
+                  <div class="pcb-handle">↔</div>
+                  <span class="pcb-badge left">3D ASSEMBLED RENDER</span>
+                  <span class="pcb-badge right">COPPER ROUTING LAYOUT</span>
+                  <input type="range" class="pcb-range" min="0" max="100" value="50" aria-label="Slide to compare 3D PCB render with copper routing layout" />
+                </div>
+                <div class="pcb-controls">
+                  <div class="pcb-mode-btns">
+                    <button class="pcb-mode-btn" data-pos="100">3D View</button>
+                    <button class="pcb-mode-btn active" data-pos="50">50/50 X-Ray</button>
+                    <button class="pcb-mode-btn" data-pos="0">Copper Traces</button>
+                  </div>
+                  <div style="display:flex;gap:8px;">
+                    <button class="chrome-zoom" data-lightbox="assets/pcb-3d.png" data-title="Variable DC Power Supply — KiCad 10 3D Render">Zoom 3D ⤢</button>
+                    <button class="chrome-zoom" data-lightbox="assets/pcb-layout.png" data-title="Variable DC Power Supply — KiCad 10 Copper Routing">Zoom Traces ⤢</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-body">
+                <div class="project-top">
+                  <span class="project-tag amber">Hardware &amp; Power Electronics</span>
+                </div>
+                <h3 class="project-title">Variable DC Power Supply — Custom KiCad 10 PCB</h3>
+                <p class="project-desc">
+                  Drag the glowing X-Ray slider to morph between the 3D board render and the hand-routed copper layout. Built for real bench fabrication with locally sourced through-hole components: a 24V 3A step-down input, bridge rectifier, 1000µF smoothing stage, L7812 cooling fan rail, LM723 precision controller, and parallel TIP41C pass transistors with dual voltage/current potentiometers.
+                </p>
+                <div class="tech-tags">
+                  <span>KiCad 10</span>
+                  <span>LM723 Controller</span>
+                  <span>3x TIP41C Pass Stage</span>
+                  <span>L7812 Fan Rail</span>
+                  <span>Through-Hole Fabrication</span>
+                </div>
+                <div class="project-links">
+                  <a href="projects.html#pcb-supply" class="btn btn-primary btn-sm magnetic">Full Technical Breakdown →</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE EMBEDDED LINUX TERMINAL -->
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">INTERACTIVE SERVER CONSOLE</div>
+            <h2 class="section-title">Inspect the <span class="gradient-text">hardened AWS host</span> live.</h2>
+            <p class="section-sub">This site runs inside a Dockerized Nginx container on Ubuntu 26.04 LTS. Click a command below—or type <code style="color:var(--cyan)">help</code>—to inspect the stack.</p>
+          </div>
+        </div>
+
+        <div class="terminal-card reveal">
+          <div class="terminal-header">
+            <div class="chrome-dots"><span></span><span></span><span></span></div>
+            <div class="terminal-title">ssh ubuntu@16.178.205.66 — Docker &amp; Hardening Console</div>
+            <span class="project-tag emerald" style="font-size:0.68rem;">SSH KEY-ONLY</span>
+          </div>
+          <div class="terminal-body" id="termBody">
+            <div class="term-line term-dim">Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-1021-aws x86_64)</div>
+            <div class="term-line"><span class="term-ok">●</span> Portfolio container <span class="term-cmd">portfolio-site</span> running on port 80 | UFW + Fail2Ban active</div>
+            <div class="term-line term-dim">Type 'help' or click any quick-command chip below to inspect this server.</div>
+          </div>
+          <div class="terminal-input-row">
+            <span class="term-prompt-label">ubuntu@aws-ec2:~$</span>
+            <input type="text" id="termInput" class="terminal-input" placeholder="Type neofetch, docker ps, ufw status, health, projects..." autocomplete="off" />
+          </div>
+          <div class="term-chips">
+            <button class="term-chip" data-cmd="neofetch">neofetch</button>
+            <button class="term-chip" data-cmd="health">health</button>
+            <button class="term-chip" data-cmd="docker ps">docker ps</button>
+            <button class="term-chip" data-cmd="ufw status">ufw status</button>
+            <button class="term-chip" data-cmd="fail2ban">fail2ban</button>
+            <button class="term-chip" data-cmd="projects">projects</button>
+            <button class="term-chip" data-cmd="whoami">whoami</button>
+            <button class="term-chip" data-cmd="clear">clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE CAPABILITIES -->
+    <section class="section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow">CORE DISCIPLINES</div>
+            <h2 class="section-title">Hardware precision meets <span class="gradient-text">cloud automation</span>.</h2>
+          </div>
+          <a href="about.html" class="btn btn-ghost btn-sm magnetic">More About Me →</a>
+        </div>
+
+        <div class="skills-grid">
+          <div class="glass-card skill-card reveal" data-tilt>
+            <div class="skill-icon">&gt;_</div>
+            <h3>Linux, Docker &amp; Cloud</h3>
+            <p>Ubuntu server administration, AWS EC2 deployments, Docker container builds, Bash/Cron automation, and layered security hardening.</p>
+            <div class="skill-meter">
+              <div class="skill-meter-top"><span>AWS EC2 • Docker • UFW • Fail2Ban</span><span>92%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-level="92%"></div></div>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card reveal reveal-delay-1" data-tilt>
+            <div class="skill-icon">⚡</div>
+            <h3>PCB &amp; Embedded Robotics</h3>
+            <p>KiCad 10 schematics &amp; board routing, power electronics, Arduino Nano/Uno firmware, MPU-6050 IMUs, HC-05 Bluetooth, and SOLIDWORKS CAD.</p>
+            <div class="skill-meter">
+              <div class="skill-meter-top"><span>KiCad 10 • Arduino • SOLIDWORKS</span><span>94%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-level="94%"></div></div>
+            </div>
+          </div>
+
+          <div class="glass-card skill-card reveal reveal-delay-2" data-tilt>
+            <div class="skill-icon">{ }</div>
+            <h3>Web Apps &amp; Python</h3>
+            <p>Interactive front-end interfaces, responsive product sites (SlotSync, Plant4Future), Python scripting, Git workflows, and data visualization.</p>
+            <div class="skill-meter">
+              <div class="skill-meter-top"><span>HTML/CSS/JS • Python • Git</span><span>90%</span></div>
+              <div class="skill-bar"><div class="skill-bar-fill" data-level="90%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
-
-  <footer>
-    <p>&copy; 2026 Muhammad Ibrahim (70182043) &mdash; Deployed with Docker on AWS EC2</p>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        © 2026 Muhammad Ibrahim (70182043) • Served via Docker <code style="color:var(--cyan)">nginx:alpine</code> on hardened AWS EC2 Ubuntu 26.04 LTS
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/Ibrahim-Mohal/linux-fundamentals-project-70182043" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
   </footer>
+
+  <!-- Full-Resolution Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <span id="lightboxTitle">Showcase Preview</span>
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Expanded Preview" />
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
 </body>
 </html>
