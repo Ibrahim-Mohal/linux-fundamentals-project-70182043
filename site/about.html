@@ -1,177 +1,153 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="stone">
+<html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>03 DOSSIER // Muhammad Ibrahim — Engineering Profile</title>
-  <meta name="description" content="Engineering dossier of Muhammad Ibrahim, Department of Intelligent Systems, University of Lahore." />
+  <title>About — Muhammad Ibrahim</title>
+  <meta name="description" content="About Muhammad Ibrahim, Department of Intelligent Systems, University of Lahore." />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <div class="scroll-rail"><div class="scroll-rail-fill" id="scrollFill"></div></div>
-  <div class="reticle-cursor" id="reticleCursor" aria-hidden="true">
-    <div class="reticle-dot"></div>
-    <div class="reticle-label" id="reticleLabel">INSPECT</div>
-  </div>
-  <header class="topbar-wrap">
-    <div class="topbar">
-      <a href="index.html" class="brand" data-cursor="HOME">
-        <img src="assets/logo.svg" alt="MI-01 Logo" />
-        <div class="brand-text">
-          <span class="brand-name">MUHAMMAD IBRAHIM</span>
-          <span class="brand-sub" data-lahore-clock>LHE --:--:-- PKT</span>
-        </div>
+  <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+  <div class="nav-wrapper">
+    <header class="nav-pill">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="MI Logo" class="brand-logo" />
+        <span>
+          <span class="brand-name">Muhammad Ibrahim</span>
+          <span class="brand-sub">Lahore, PK · Intelligent Systems</span>
+        </span>
       </a>
 
-      <nav class="nav-rack" aria-label="Primary">
-        <div class="nav-segmented">
-          <a href="index.html"><span class="nav-num">01</span>INDEX</a>
-          <a href="projects.html"><span class="nav-num">02</span>BUILDS</a>
-          <a href="about.html" class="active"><span class="nav-num">03</span>DOSSIER</a>
-          <a href="contact.html"><span class="nav-num">04</span>SIGNAL</a>
-        </div>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="projects.html">Builds</a></li>
+          <li><a href="about.html" class="active">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
       </nav>
 
-      <div class="topbar-controls">
-        <a href="index.html#console" class="live-led-pill" data-cursor="CONSOLE" title="Live AWS EC2 /health.txt Telemetry">
-          <span class="led-dot"></span>
-          <span data-health-status>PINGING...</span>
+      <div class="nav-actions">
+        <a href="index.html#console" class="status-chip" title="Live AWS EC2 /health.txt check">
+          <span class="status-dot"></span>
+          <span data-health-chip>Checking...</span>
         </a>
-        <button type="button" class="hw-switch" id="sfxSwitch" data-cursor="AUDIO" title="Toggle mechanical switch sounds">
-          <span class="sw-dot"></span>
-          <span id="sfxLabel" class="hide-xs">SFX: ON</span>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark or light theme" title="Switch theme">
+          <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button type="button" class="hw-switch" id="themeSwitch" data-cursor="CHASSIS" title="Toggle Stone Industrial / PCB Solder-Mask theme">
-          <span class="sw-dot"></span>
-          <span id="themeLabel">STONE</span>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
         </button>
-        <button type="button" class="menu-btn" id="menuBtn">MENU</button>
       </div>
-    </div>
-    <div class="mobile-drawer" id="mobileDrawer">
-      <a href="index.html">01 // INDEX</a>
-      <a href="projects.html">02 // BUILDS</a>
-      <a href="about.html" class="active">03 // DOSSIER</a>
-      <a href="contact.html">04 // SIGNAL</a>
-    </div>
-  </header>
+    </header>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+      <a href="index.html">Home</a>
+      <a href="projects.html">Builds</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
 
-  <main style="padding-top:34px;">
-    <div class="chassis">
-      <section class="section-block">
-        <div class="hero-chassis">
-          <div class="hero-left">
-            <div class="hero-meta-strip">
-              <span><strong>DOSSIER:</strong> OPERATOR 70182043</span>
-              <span><strong>BASE:</strong> LAHORE, PAKISTAN</span>
-            </div>
-            <div class="hero-main">
-              <div class="hero-kicker">03 // ENGINEERING DOSSIER</div>
-              <h1 class="hero-headline" style="font-size:clamp(2.2rem,4.4vw,3.6rem);">
-                Hands-on builder across <em>hardware</em> &amp; <em>systems.</em>
-              </h1>
-              <p class="hero-lead" style="margin-bottom:14px;">
-                I’m <strong>Muhammad Ibrahim</strong>, studying in the <strong>Department of Intelligent Systems at the University of Lahore</strong>. I learn by taking theory straight onto the workbench—probing hand-soldered power supply PCBs with a multimeter, calibrating gesture-driven servo arms, and hardening live Ubuntu servers over SSH.
-              </p>
-              <p class="hero-lead">
-                My workflow combines low-level electronics discipline (KiCad 10, through-hole assembly, SOLIDWORKS CAD, kinematics) with modern Linux/DevOps and full-stack web delivery (Docker, AWS EC2, Bash/Cron automation, Git, and Python).
-              </p>
-              <div class="hero-actions">
-                <a href="projects.html" class="hw-btn hw-btn-primary">INSPECT ALL BUILDS →</a>
-                <a href="contact.html" class="hw-btn hw-btn-outline">ESTABLISH SIGNAL</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="hero-right">
-            <div class="panel-header">
-              <span class="unit-tag"><span class="sq ok"></span> UNIT-00 // PORTRAIT</span>
-              <span>LHE-PK</span>
-            </div>
-            <div class="viewfinder-wrap">
-              <div class="viewfinder-frame" id="aboutPortraitFrame" data-lightbox="assets/ibrahim.jpg" data-title="Muhammad Ibrahim — Dept. of Intelligent Systems, UOL" data-cursor="ZOOM ⤢">
-                <span class="vf-corner vf-tl"></span><span class="vf-corner vf-tr"></span>
-                <span class="vf-corner vf-bl"></span><span class="vf-corner vf-br"></span>
-                <img src="assets/ibrahim.jpg" alt="Muhammad Ibrahim" />
-              </div>
-              <div class="optic-bar" data-optic-group="aboutPortraitFrame">
-                <button type="button" class="optic-btn active" data-filter="raw">RAW</button>
-                <button type="button" class="optic-btn" data-filter="mono">MONO</button>
-                <button type="button" class="optic-btn" data-filter="amber">AMBER</button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section-block">
-        <div class="sec-head reveal">
+  <main class="container">
+    <section class="hero" style="padding-top:26px;">
+      <div class="hero-bento">
+        <div class="bento hero-main" style="min-height:auto;">
           <div>
-            <div class="sec-index">CHRONOLOGICAL LOG</div>
-            <h2 class="sec-title">Verified <em>build history.</em></h2>
+            <div class="eyebrow"><span class="dot"></span>About · ID 70182043</div>
+            <h1 class="hero-title" style="font-size:clamp(2.25rem,4.4vw,3.55rem);">
+              Hands-on builder across <em>hardware</em> &amp; <em>systems.</em>
+            </h1>
+            <p class="hero-lead" style="margin-bottom:14px;">
+              I’m <strong>Muhammad Ibrahim</strong>, studying in the <strong>Department of Intelligent Systems at the University of Lahore</strong>. I prefer taking coursework straight onto the workbench—testing hand-soldered power supply PCBs with a multimeter, tuning wireless servo arms, and hardening live Ubuntu servers over SSH.
+            </p>
+            <p class="hero-lead" style="margin-bottom:26px;">
+              My toolkit bridges low-level hardware prototyping (KiCad 10, through-hole assembly, SOLIDWORKS CAD, kinematics) with modern Linux/DevOps and web engineering (Docker, AWS EC2, Bash/Cron, Git, and Python).
+            </p>
+            <div class="hero-cta-row" style="margin-bottom:0;">
+              <a href="projects.html" class="btn btn-primary">View Builds →</a>
+              <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
+            </div>
           </div>
         </div>
 
-        <div class="dossier-timeline reveal">
-          <div class="dt-row">
-            <div class="dt-date">DEC 2026</div>
-            <div class="dt-content">
-              <h3>Hardened AWS EC2 Containerized Deployment</h3>
-              <p>Provisioned Ubuntu 26.04.1 LTS on AWS EC2 (<code style="font-family:var(--font-mono)">t3.micro</code>), deployed a Dockerized <code style="font-family:var(--font-mono)">nginx:alpine</code> portfolio with Bash/Cron automation, and verified all 8 Linux security controls (unattended upgrades, key-only SSH, UFW, Fail2Ban, service minimization, sysctl, least-privilege permissions, and logrotate/port audit).</p>
+        <aside class="bento portrait-card">
+          <div class="portrait-frame" id="aboutPortrait" data-lightbox="assets/ibrahim.jpg" data-title="Muhammad Ibrahim — Dept. of Intelligent Systems, UOL">
+            <div class="portrait-top-bar">
+              <span class="glass-pill">Lahore, PK</span>
+              <button type="button" class="glass-pill" data-tone-btn="aboutPortrait">Color</button>
             </div>
+            <img src="assets/ibrahim.jpg" alt="Muhammad Ibrahim" />
           </div>
-          <div class="dt-row">
-            <div class="dt-date">DEC 2026</div>
-            <div class="dt-content">
-              <h3>SlotSync &amp; Plant4Future.social Web Launches</h3>
-              <p>Shipped <code style="font-family:var(--font-mono)">slotsync.fun</code> for real-time sports arena booking and led the <code style="font-family:var(--font-mono)">plant4future.social</code> civic plantation drive, logging 20 native saplings across three Lahore pilot corridors with transparent sponsor tracking.</p>
-            </div>
-          </div>
-          <div class="dt-row">
-            <div class="dt-date">NOV–DEC 2026</div>
-            <div class="dt-content">
-              <h3>KiCad 10 Variable Power Supply &amp; 4-DOF Gesture Robotic Arm</h3>
-              <p>Designed, routed, and hand-soldered a 24V 3A adjustable voltage/current DC power supply PCB (LM723 + 3× TIP41C + L7812 fan rail), and built a wireless MPU-6050 + HC-05 Bluetooth gesture-controlled Arduino robotic arm.</p>
-            </div>
-          </div>
-          <div class="dt-row">
-            <div class="dt-date">JUN 2026</div>
-            <div class="dt-content">
-              <h3>Analog Circuits &amp; SOLIDWORKS 3D CAD Assemblies</h3>
-              <p>Built and tested discrete transistor sensing circuits (dark-activated NPN/LDR switch, water-level indicator) alongside mechanical 3D CAD assemblies in SOLIDWORKS.</p>
-            </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Build Log</div>
+          <h2 class="section-title">Recent <em>milestones.</em></h2>
+        </div>
+      </div>
+
+      <div class="bento timeline-bento reveal">
+        <div class="tl-row">
+          <div class="tl-date">Dec 2026</div>
+          <div>
+            <h3>Hardened AWS EC2 Containerized Deployment</h3>
+            <p>Provisioned Ubuntu 26.04.1 LTS on AWS EC2 (<code style="font-family:var(--font-mono);">t3.micro</code>), shipped a Dockerized <code style="font-family:var(--font-mono);">nginx:alpine</code> portfolio with Bash/Cron automation, and verified all 8 Linux hardening controls.</p>
           </div>
         </div>
-      </section>
-    </div>
+        <div class="tl-row">
+          <div class="tl-date">Dec 2026</div>
+          <div>
+            <h3>SlotSync &amp; Plant4Future.social Launches</h3>
+            <p>Launched <code style="font-family:var(--font-mono);">slotsync.fun</code> for real-time sports arena booking and organized the <code style="font-family:var(--font-mono);">plant4future.social</code> Lahore plantation drive logging 20 native trees across three pilot belts.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-date">Nov–Dec 2026</div>
+          <div>
+            <h3>KiCad 10 Variable Power Supply &amp; 4-DOF Gesture Robotic Arm</h3>
+            <p>Designed, routed, and hand-soldered a 24V 3A adjustable DC power supply (LM723 + 3× TIP41C + L7812 fan rail), and built a wireless MPU-6050 + HC-05 Bluetooth gesture-controlled robotic arm.</p>
+          </div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-date">Jun 2026</div>
+          <div>
+            <h3>Analog Circuits &amp; SOLIDWORKS 3D CAD</h3>
+            <p>Assembled discrete NPN/LDR sensing circuits (dark-activated switch, water-level indicator) alongside mechanical 3D CAD assemblies in SOLIDWORKS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <strong>MI-01 // MUHAMMAD IBRAHIM (70182043)</strong> — DOCKER <span style="color:var(--accent)">nginx:alpine</span> ON HARDENED AWS EC2 UBUNTU 26.04 LTS
-      </div>
+    <div class="container footer-row">
+      <div>© 2026 <strong>Muhammad Ibrahim</strong> (70182043) · Containerized on hardened AWS EC2 (16.178.205.66)</div>
       <div class="footer-links">
-        <a href="index.html">01 INDEX</a>
-        <a href="projects.html">02 BUILDS</a>
-        <a href="about.html">03 DOSSIER</a>
-        <a href="contact.html">04 SIGNAL</a>
-        <a href="https://github.com/Ibrahim-Mohal/linux-fundamentals-project-70182043" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Builds</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/Ibrahim-Mohal/linux-fundamentals-project-70182043" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </footer>
 
-  <!-- Full-Resolution Inspection Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <div class="lightbox-frame">
-      <div class="lightbox-bar">
-        <span id="lightboxTitle">INSPECTION VIEW</span>
-        <button type="button" class="lightbox-close" id="lightboxClose">CLOSE [ESC]</button>
+  <!-- Full-Resolution Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image inspection">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lightboxTitle">Inspection View</span>
+        <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
       </div>
-      <img id="lightboxImg" src="" alt="Full resolution inspection" />
+      <img id="lightboxImg" src="" alt="Enlarged project preview" />
     </div>
   </div>
 

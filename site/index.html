@@ -1,209 +1,172 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="stone">
+<html lang="en" data-theme="obsidian">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MUHAMMAD IBRAHIM // MI-01 — Robotics, PCB & Cloud Systems</title>
-  <meta name="description" content="Field-instrument engineering portfolio of Muhammad Ibrahim: custom KiCad 10 PCBs, 4-DOF gesture robotics, SlotSync, Plant4Future.social, and hardened AWS EC2 Docker infrastructure." />
+  <title>Muhammad Ibrahim — Robotics, PCB & Cloud Systems</title>
+  <meta name="description" content="Modern engineering portfolio of Muhammad Ibrahim: KiCad 10 PCB power supply, 4-DOF gesture robotic arm simulator, live oscilloscope, SlotSync, Plant4Future.social, and hardened AWS EC2 Docker deployment." />
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <div class="scroll-rail"><div class="scroll-rail-fill" id="scrollFill"></div></div>
-  <!-- Fast Hardware BIOS Boot Curtain (Runs Once Per Session) -->
-  <div class="boot-curtain" id="bootCurtain">
-    <div class="boot-box">
-      <div class="boot-top">
-        <span>MI-01 // FIELD INSTRUMENT</span>
-        <span>REV 3.0</span>
-      </div>
-      <div class="boot-log" id="bootLog"></div>
-      <div class="boot-bar-wrap"><div class="boot-bar" id="bootBar"></div></div>
-    </div>
-  </div>
-  <div class="reticle-cursor" id="reticleCursor" aria-hidden="true">
-    <div class="reticle-dot"></div>
-    <div class="reticle-label" id="reticleLabel">INSPECT</div>
-  </div>
-  <header class="topbar-wrap">
-    <div class="topbar">
-      <a href="index.html" class="brand" data-cursor="HOME">
-        <img src="assets/logo.svg" alt="MI-01 Logo" />
-        <div class="brand-text">
-          <span class="brand-name">MUHAMMAD IBRAHIM</span>
-          <span class="brand-sub" data-lahore-clock>LHE --:--:-- PKT</span>
-        </div>
+  <div class="scroll-progress"><div class="scroll-progress-bar" id="scrollBar"></div></div>
+  <div class="nav-wrapper">
+    <header class="nav-pill">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="MI Logo" class="brand-logo" />
+        <span>
+          <span class="brand-name">Muhammad Ibrahim</span>
+          <span class="brand-sub">Lahore, PK · Intelligent Systems</span>
+        </span>
       </a>
 
-      <nav class="nav-rack" aria-label="Primary">
-        <div class="nav-segmented">
-          <a href="index.html" class="active"><span class="nav-num">01</span>INDEX</a>
-          <a href="projects.html"><span class="nav-num">02</span>BUILDS</a>
-          <a href="about.html"><span class="nav-num">03</span>DOSSIER</a>
-          <a href="contact.html"><span class="nav-num">04</span>SIGNAL</a>
-        </div>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="projects.html">Builds</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
       </nav>
 
-      <div class="topbar-controls">
-        <a href="index.html#console" class="live-led-pill" data-cursor="CONSOLE" title="Live AWS EC2 /health.txt Telemetry">
-          <span class="led-dot"></span>
-          <span data-health-status>PINGING...</span>
+      <div class="nav-actions">
+        <a href="index.html#console" class="status-chip" title="Live AWS EC2 /health.txt check">
+          <span class="status-dot"></span>
+          <span data-health-chip>Checking...</span>
         </a>
-        <button type="button" class="hw-switch" id="sfxSwitch" data-cursor="AUDIO" title="Toggle mechanical switch sounds">
-          <span class="sw-dot"></span>
-          <span id="sfxLabel" class="hide-xs">SFX: ON</span>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle dark or light theme" title="Switch theme">
+          <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button type="button" class="hw-switch" id="themeSwitch" data-cursor="CHASSIS" title="Toggle Stone Industrial / PCB Solder-Mask theme">
-          <span class="sw-dot"></span>
-          <span id="themeLabel">STONE</span>
+        <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/></svg>
         </button>
-        <button type="button" class="menu-btn" id="menuBtn">MENU</button>
       </div>
-    </div>
-    <div class="mobile-drawer" id="mobileDrawer">
-      <a href="index.html" class="active">01 // INDEX</a>
-      <a href="projects.html">02 // BUILDS</a>
-      <a href="about.html">03 // DOSSIER</a>
-      <a href="contact.html">04 // SIGNAL</a>
-    </div>
-  </header>
+    </header>
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+      <a href="index.html" class="active">Home</a>
+      <a href="projects.html">Builds</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
 
-  <main>
-    <!-- HERO INSTRUMENT CHASSIS -->
-    <section class="hero-section">
-      <div class="chassis">
-        <div class="hero-chassis">
-          <!-- LEFT: HEADLINE + LIVE OSCILLOSCOPE + DRAGGABLE KNOBS -->
-          <div class="hero-left">
-            <div class="hero-meta-strip">
-              <span><strong>MODEL:</strong> MI-01 PORTFOLIO CHASSIS</span>
-              <span><strong>DEPT:</strong> INTELLIGENT SYSTEMS // UOL</span>
-              <span><strong>HOST:</strong> 16.178.205.66 [EC2]</span>
-            </div>
-
-            <div class="hero-main">
-              <div class="hero-kicker">HARDWARE BENCH TO PRODUCTION CLOUD</div>
-              <h1 class="hero-headline">
-                From bare <em>copper</em><br />
-                to hardened <em>cloud.</em>
-              </h1>
-              <p class="hero-lead">
-                I’m <strong>Muhammad Ibrahim</strong>—an engineering and robotics builder in Lahore who works across the entire physical-to-cloud stack: hand-soldered <strong>KiCad 10 PCBs</strong>, <strong>Arduino gesture robotics</strong>, shipped web products, and <strong>8-layer hardened Docker/AWS Linux servers</strong>.
-              </p>
-              <div class="hero-actions">
-                <a href="#builds" class="hw-btn hw-btn-primary" data-cursor="INSPECT">EXPLORE BUILDS ↓</a>
-                <a href="#console" class="hw-btn hw-btn-dark" data-cursor="SSH CONSOLE">OPEN SERVER CONSOLE</a>
-                <a href="https://github.com/Ibrahim-Mohal/linux-fundamentals-project-70182043" target="_blank" rel="noopener" class="hw-btn hw-btn-outline" data-cursor="OPEN ↗">GITHUB REPO ↗</a>
-              </div>
-            </div>
-
-            <!-- EMBEDDED OLED OSCILLOSCOPE + INTERACTIVE ROTARY ENCODERS -->
-            <div class="scope-deck">
-              <div class="scope-oled">
-                <div class="scope-oled-head">
-                  <span class="ch-tag">● CH-A LIVE SIGNAL MONITOR</span>
-                  <span id="scopeReadout">SINE WAVE // 60Hz // 3.60V</span>
-                </div>
-                <div class="scope-canvas-wrap">
-                  <canvas id="scopeCanvas"></canvas>
-                </div>
-                <div class="scope-oled-foot">
-                  <span>TIMEBASE: 2ms/DIV // TRIG: AUTO</span>
-                  <div class="scope-modes">
-                    <button type="button" class="scope-mode-btn active" data-mode="SINE">SINE</button>
-                    <button type="button" class="scope-mode-btn" data-mode="PWM">PWM</button>
-                    <button type="button" class="scope-mode-btn" data-mode="STEP">STEP</button>
-                  </div>
-                </div>
-              </div>
-
-              <div class="knob-deck">
-                <div class="knob-deck-label">
-                  <span>ROTARY ENCODERS</span>
-                  <span>DRAG / SCROLL</span>
-                </div>
-                <div class="knobs-row">
-                  <div class="knob-unit">
-                    <div class="knob-ring">
-                      <div class="knob-dial" id="knobFreq" data-cursor="DRAG KNOB" title="Drag up/down or scroll to adjust frequency"></div>
-                    </div>
-                    <div class="knob-meta">
-                      <span class="k-name">FREQ</span>
-                      <span class="k-val" id="knobFreqVal">60 Hz</span>
-                    </div>
-                  </div>
-                  <div class="knob-unit">
-                    <div class="knob-ring">
-                      <div class="knob-dial" id="knobAmp" data-cursor="DRAG KNOB" title="Drag up/down or scroll to adjust gain or PWM duty"></div>
-                    </div>
-                    <div class="knob-meta">
-                      <span class="k-name">GAIN / DUTY</span>
-                      <span class="k-val" id="knobAmpVal">3.6 Vpp</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="knob-deck-label" style="border-top:1px solid var(--line);padding-top:6px;">
-                  <span>TRY TURNING KNOBS</span>
-                  <span style="color:var(--accent)">LIVE SIGNAL</span>
-                </div>
-              </div>
+  <main class="container">
+    <!-- HERO BENTO GRID -->
+    <section class="hero">
+      <div class="hero-bento">
+        <!-- Main Hero Intro -->
+        <div class="bento hero-main">
+          <div>
+            <div class="eyebrow"><span class="dot"></span>University of Lahore · Dept. of Intelligent Systems</div>
+            <h1 class="hero-title">
+              Designing <em>hardware</em><br />
+              &amp; hardened <em>cloud.</em>
+            </h1>
+            <p class="hero-lead">
+              I’m <strong>Muhammad Ibrahim</strong>—an engineering student and builder turning ideas into physical <strong>KiCad 10 PCBs</strong>, <strong>Arduino gesture robotics</strong>, shipped web apps, and <strong>8-layer hardened Docker/AWS Linux servers</strong>.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#builds" class="btn btn-primary">Explore Builds ↓</a>
+              <a href="#console" class="btn btn-secondary">Server Console</a>
+              <a href="https://github.com/Ibrahim-Mohal/linux-fundamentals-project-70182043" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
             </div>
           </div>
 
-          <!-- RIGHT: UNIT-00 OPERATOR VIEWFINDER -->
-          <div class="hero-right">
-            <div class="panel-header">
-              <span class="unit-tag"><span class="sq ok"></span> UNIT-00 // OPERATOR</span>
-              <span style="display:flex;gap:6px;"><span class="screw"></span><span class="screw"></span></span>
+          <div class="hero-stats">
+            <div class="h-stat">
+              <div class="val">8<span>/8</span></div>
+              <div class="lbl">Hardening controls</div>
             </div>
-            <div class="viewfinder-wrap">
-              <div class="viewfinder-frame" id="heroPortraitFrame" data-lightbox="assets/ibrahim.jpg" data-title="UNIT-00 // Muhammad Ibrahim — Lahore, Pakistan" data-cursor="ZOOM ⤢">
-                <span class="vf-corner vf-tl"></span>
-                <span class="vf-corner vf-tr"></span>
-                <span class="vf-corner vf-bl"></span>
-                <span class="vf-corner vf-br"></span>
-                <div class="vf-overlay-top">
-                  <span>REC ● RAW</span>
-                  <span>ID: 70182043</span>
+            <div class="h-stat">
+              <div class="val">24<span>V</span></div>
+              <div class="lbl">3A custom PCB supply</div>
+            </div>
+            <div class="h-stat">
+              <div class="val">4<span>-DOF</span></div>
+              <div class="lbl">Gesture robotic arm</div>
+            </div>
+            <div class="h-stat">
+              <div class="val" data-health-ms>200</div>
+              <div class="lbl">Live EC2 latency</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait Card -->
+        <aside class="bento portrait-card">
+          <div class="portrait-frame" id="heroPortrait" data-lightbox="assets/ibrahim.jpg" data-title="Muhammad Ibrahim — Lahore, Pakistan">
+            <div class="portrait-top-bar">
+              <span class="glass-pill" data-clock>--:--:-- PKT</span>
+              <button type="button" class="glass-pill" data-tone-btn="heroPortrait">Color</button>
+            </div>
+            <img src="assets/ibrahim.jpg" alt="Muhammad Ibrahim" />
+            <div class="portrait-scrim">
+              <div>
+                <div class="portrait-name">Muhammad Ibrahim</div>
+                <div class="portrait-role">ID 70182043 · Lahore, PK</div>
+              </div>
+              <span class="glass-pill" style="border-color:rgba(16,185,129,0.4);color:#6EE7B7;">Live</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Full-Width Modern Signal Oscilloscope + SVG Arc Rotary Dials -->
+        <div class="bento scope-bento">
+          <div class="scope-left">
+            <div class="scope-header">
+              <div class="module-label">
+                Live Signal Monitor
+                <span class="badge">60 FPS</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="scope-readout-pill" id="scopeReadout">SINE · 60 Hz · 3.60 Vpp</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="scopeSfxBtn">Sound Off</button>
+              </div>
+            </div>
+            <div class="scope-screen">
+              <canvas id="scopeCanvas"></canvas>
+            </div>
+            <div class="scope-footer">
+              <div class="seg" role="group" aria-label="Waveform mode">
+                <button type="button" class="active" data-scope-mode="SINE">Sine</button>
+                <button type="button" data-scope-mode="PWM">PWM</button>
+                <button type="button" data-scope-mode="STEP">Step</button>
+              </div>
+              <span style="font-size:0.76rem;color:var(--ink-muted);">Drag or scroll the rotary dials to shape the live waveform.</span>
+            </div>
+          </div>
+
+          <div class="dials-panel">
+            <div class="dials-top">
+              <span style="font-weight:600;color:var(--ink);">Rotary Controls</span>
+              <span>Drag / Scroll</span>
+            </div>
+            <div class="dials-row">
+              <div class="dial-item">
+                <div class="dial-control" id="dialFreq" title="Drag vertically or scroll to adjust frequency">
+                  <svg class="dial-svg" viewBox="0 0 84 84">
+                    <circle class="dial-track" cx="42" cy="42" r="35"></circle>
+                    <circle class="dial-arc" id="dialFreqArc" cx="42" cy="42" r="35"></circle>
+                  </svg>
+                  <div class="dial-cap" id="dialFreqCap"><span class="dial-marker"></span></div>
                 </div>
-                <img src="assets/ibrahim.jpg" alt="Muhammad Ibrahim Portrait" />
-                <div class="vf-overlay-bot">
-                  <div>
-                    <div class="vf-name">Muhammad Ibrahim</div>
-                    <div class="vf-coords">31.5204° N, 74.3587° E // LAHORE</div>
-                  </div>
-                  <span style="font-family:var(--font-mono);font-size:0.64rem;padding:3px 7px;background:#FF4D00;color:#fff;font-weight:700;">VERIFIED</span>
-                </div>
+                <span class="dial-title">Frequency</span>
+                <span class="dial-value" id="dialFreqVal">60 Hz</span>
               </div>
 
-              <!-- OPTICAL LENS FILTER SWITCHES -->
-              <div class="optic-bar" data-optic-group="heroPortraitFrame">
-                <button type="button" class="optic-btn active" data-filter="raw">OPTIC: RAW</button>
-                <button type="button" class="optic-btn" data-filter="mono">LEICA MONO</button>
-                <button type="button" class="optic-btn" data-filter="amber">LAB AMBER</button>
-              </div>
-
-              <!-- TELEMETRY MINI-GRID -->
-              <div class="spec-mini-grid">
-                <div class="spec-mini-cell">
-                  <div class="sk">CONTAINER PING</div>
-                  <div class="sv" data-health-latency>--ms</div>
+              <div class="dial-item">
+                <div class="dial-control" id="dialGain" title="Drag vertically or scroll to adjust gain or PWM duty">
+                  <svg class="dial-svg" viewBox="0 0 84 84">
+                    <circle class="dial-track" cx="42" cy="42" r="35"></circle>
+                    <circle class="dial-arc" id="dialGainArc" cx="42" cy="42" r="35"></circle>
+                  </svg>
+                  <div class="dial-cap" id="dialGainCap"><span class="dial-marker"></span></div>
                 </div>
-                <div class="spec-mini-cell">
-                  <div class="sk">HARDENING</div>
-                  <div class="sv" style="color:var(--ok)">8 / 8 PASS</div>
-                </div>
-                <div class="spec-mini-cell">
-                  <div class="sk">RUNTIME</div>
-                  <div class="sv">DOCKER 29.1</div>
-                </div>
-                <div class="spec-mini-cell">
-                  <div class="sk">PCB CAD</div>
-                  <div class="sv">KICAD 10</div>
-                </div>
+                <span class="dial-title">Gain / Duty</span>
+                <span class="dial-value" id="dialGainVal">3.6 V</span>
               </div>
             </div>
           </div>
@@ -211,424 +174,322 @@
       </div>
     </section>
 
-    <!-- SPECIFICATION TICKER TAPE -->
-    <div class="ticker-band" aria-label="Technical stack">
-      <div class="ticker-track">
-        <span class="ticker-item">UBUNTU 26.04.1 LTS <span class="sep">//</span></span>
-        <span class="ticker-item">AWS EC2 T3.MICRO <span class="sep">//</span></span>
-        <span class="ticker-item">DOCKER + NGINX:ALPINE <span class="sep">//</span></span>
-        <span class="ticker-item">BASH + CRON AUTOMATION <span class="sep">//</span></span>
-        <span class="ticker-item">UFW + FAIL2BAN + SYSCTL <span class="sep">//</span></span>
-        <span class="ticker-item">KICAD 10 CUSTOM PCBS <span class="sep">//</span></span>
-        <span class="ticker-item">LM723 + 3×TIP41C SUPPLY <span class="sep">//</span></span>
-        <span class="ticker-item">ARDUINO NANO + MPU-6050 <span class="sep">//</span></span>
-        <span class="ticker-item">SOLIDWORKS 3D CAD <span class="sep">//</span></span>
-        <span class="ticker-item">SLOTSYNC.FUN &amp; PLANT4FUTURE.SOCIAL <span class="sep">//</span></span>
-        <!-- Seamless duplicate -->
-        <span class="ticker-item">UBUNTU 26.04.1 LTS <span class="sep">//</span></span>
-        <span class="ticker-item">AWS EC2 T3.MICRO <span class="sep">//</span></span>
-        <span class="ticker-item">DOCKER + NGINX:ALPINE <span class="sep">//</span></span>
-        <span class="ticker-item">BASH + CRON AUTOMATION <span class="sep">//</span></span>
-        <span class="ticker-item">UFW + FAIL2BAN + SYSCTL <span class="sep">//</span></span>
-        <span class="ticker-item">KICAD 10 CUSTOM PCBS <span class="sep">//</span></span>
-        <span class="ticker-item">LM723 + 3×TIP41C SUPPLY <span class="sep">//</span></span>
-        <span class="ticker-item">ARDUINO NANO + MPU-6050 <span class="sep">//</span></span>
-        <span class="ticker-item">SOLIDWORKS 3D CAD <span class="sep">//</span></span>
-        <span class="ticker-item">SLOTSYNC.FUN &amp; PLANT4FUTURE.SOCIAL <span class="sep">//</span></span>
+    <!-- FEATURED BUILDS -->
+    <section id="builds" class="section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Selected Work</div>
+          <h2 class="section-title">Physical hardware &amp; <em>live software.</em></h2>
+        </div>
+        <a href="projects.html" class="btn btn-secondary btn-sm">View All Builds →</a>
       </div>
-    </div>
 
-    <div class="chassis">
-      <!-- 4-COLUMN HARDWARE METRICS RACK -->
-      <section class="metrics-rack reveal" aria-label="Key project metrics">
-        <div class="metric-cell">
-          <span class="metric-tag">SEC // AUDIT</span>
-          <div class="metric-num">08<span>/08</span></div>
-          <span class="metric-lbl">Linux hardening controls verified on EC2</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-tag">PWR // PCB</span>
-          <div class="metric-num">24<span>V</span> 3<span>A</span></div>
-          <span class="metric-lbl">Custom KiCad 10 through-hole power supply</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-tag">OPS // CRON</span>
-          <div class="metric-num">05<span>MIN</span></div>
-          <span class="metric-lbl">Automated HTTP 200 healthcheck interval</span>
-        </div>
-        <div class="metric-cell">
-          <span class="metric-tag">CIVIC // LHE</span>
-          <div class="metric-num">20<span>+</span></div>
-          <span class="metric-lbl">Native trees logged via Plant4Future.social</span>
-        </div>
-      </section>
-
-      <!-- FEATURED BUILDS -->
-      <section id="builds" class="section-block">
-        <div class="sec-head reveal">
-          <div>
-            <div class="sec-index">01 // SELECTED ENGINEERING BUILDS</div>
-            <h2 class="sec-title">Hardware benches &amp; <em>live software.</em></h2>
-          </div>
-          <div style="display:flex;align-items:center;gap:12px;">
-            <a href="projects.html" class="hw-btn hw-btn-outline hw-btn-sm" data-cursor="ARCHIVE">FULL ARCHIVE [05] →</a>
-          </div>
-        </div>
-
-        <!-- UNIT-01: PCB X-RAY CALIPER -->
-        <article id="pcb-supply" class="pcb-bench reveal" data-category="hardware">
-          <div class="pcb-viewport-col" data-pcb-bench>
-            <div class="caliper-ruler">
-              <span>UNIT-01 // KICAD 10 X-RAY CALIPER</span>
-              <span class="readout" data-caliper-readout>X: 47.5mm // 3D 50% : CU 50%</span>
-            </div>
-            <div class="pcb-stage" data-cursor="DRAG X-RAY">
+      <!-- 01: PCB X-Ray -->
+        <article id="pcb-supply" class="bento pcb-card reveal" data-category="hardware">
+          <div class="pcb-left" data-pcb-compare>
+            <div class="pcb-viewport">
               <div class="pcb-layer">
                 <img src="assets/pcb-layout.png" alt="KiCad 10 Copper Routing Layout" />
               </div>
               <div class="pcb-layer top-layer">
                 <img src="assets/pcb-3d.png" alt="KiCad 10 3D Assembled Power Supply Render" />
               </div>
-              <div class="pcb-line"></div>
-              <div class="pcb-grip">↔</div>
-              <span class="pcb-stamp left">3D ASSEMBLED</span>
-              <span class="pcb-stamp right">COPPER TRACES</span>
-              <input type="range" class="pcb-slider" min="0" max="100" value="50" aria-label="Slide to compare 3D PCB render and copper layout" />
+              <div class="pcb-divider"></div>
+              <div class="pcb-handle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg></div>
+              <span class="glass-pill pcb-label left">3D Render</span>
+              <span class="glass-pill pcb-label right">Copper Traces</span>
+              <input type="range" class="pcb-slider" min="0" max="100" value="50" aria-label="Compare 3D PCB render and copper layout" />
             </div>
-            <div class="pcb-toolbar">
-              <div class="seg-group">
-                <button type="button" class="seg-btn" data-pos="100">3D VIEW</button>
-                <button type="button" class="seg-btn active" data-pos="50">50/50 X-RAY</button>
-                <button type="button" class="seg-btn" data-pos="0">COPPER</button>
+
+            <div class="pcb-controls">
+              <div class="seg" role="group" aria-label="PCB view presets">
+                <button type="button" data-pcb-pos="100">3D View</button>
+                <button type="button" class="active" data-pcb-pos="50">Split X-Ray</button>
+                <button type="button" data-pcb-pos="0">Copper</button>
               </div>
-              <div style="display:flex;gap:8px;">
-                <button type="button" class="hw-btn hw-btn-outline hw-btn-sm" data-lightbox="assets/pcb-3d.png" data-title="UNIT-01 // Variable DC Power Supply — KiCad 10 3D Render" data-cursor="ZOOM ⤢">ZOOM 3D ⤢</button>
-                <button type="button" class="hw-btn hw-btn-outline hw-btn-sm" data-lightbox="assets/pcb-layout.png" data-title="UNIT-01 // Variable DC Power Supply — Copper Routing Layout" data-cursor="ZOOM ⤢">ZOOM CU ⤢</button>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="scope-readout-pill" data-pcb-readout>50% 3D · 50% Copper</span>
+                <button type="button" class="btn btn-ghost btn-sm" data-lightbox="assets/pcb-3d.png" data-title="Variable DC Power Supply — KiCad 10 3D Render">Zoom 3D</button>
+                <button type="button" class="btn btn-ghost btn-sm" data-lightbox="assets/pcb-layout.png" data-title="Variable DC Power Supply — Copper Routing">Zoom Layout</button>
               </div>
             </div>
           </div>
 
-          <div class="pcb-info-col">
+          <div class="pcb-right">
             <div>
-              <div class="unit-tag"><span class="sq"></span> UNIT-01 // POWER ELECTRONICS &amp; PCB</div>
-              <h3 class="unit-heading">Variable Voltage &amp; Current DC Power Supply</h3>
-              <p class="unit-copy">
-                Drag the hairline caliper across the board to peel straight from the assembled 3D model into the hand-routed copper traces. Engineered for through-hole hand fabrication using Hall Road components: 24V 3A transformer input, bridge rectification, 1000µF smoothing, dedicated L7812 cooling fan rail, LM723 precision regulator, and three parallel TIP41C pass transistors.
+              <div class="card-kicker">01 · Power Electronics &amp; PCB</div>
+              <h3 class="card-title">Variable Voltage &amp; Current DC Power Supply</h3>
+              <p class="card-copy">
+                Drag across the board to peel smoothly between the 3D assembled render and routed copper traces. Designed in KiCad 10 specifically for through-hole hand soldering with locally sourced components from Lahore’s Hall Road market.
               </p>
             </div>
-            <table class="datasheet-table">
-              <tr><th>CAD SUITE</th><td>KiCad 10 + FreeRoute</td></tr>
-              <tr><th>INPUT STAGE</th><td>24V 3A AC → Bridge + 1000µF</td></tr>
-              <tr><th>REGULATION</th><td>LM723 DIP-14 + 3× TIP41C</td></tr>
-              <tr><th>AUXILIARY</th><td>L7812 Active Fan Rail</td></tr>
-              <tr><th>FABRICATION</th><td>Through-Hole (Hand-Soldered)</td></tr>
-            </table>
+            <div class="spec-rows">
+              <div class="spec-row"><span>CAD Suite</span><strong>KiCad 10 + FreeRoute</strong></div>
+              <div class="spec-row"><span>Input Stage</span><strong>24V 3A → Bridge + 1000µF</strong></div>
+              <div class="spec-row"><span>Regulation</span><strong>LM723 + 3× TIP41C</strong></div>
+              <div class="spec-row"><span>Cooling Rail</span><strong>Dedicated L7812 Fan</strong></div>
+              <div class="spec-row"><span>Assembly</span><strong>Through-Hole (THT)</strong></div>
+            </div>
           </div>
         </article>
 
-        <!-- UNIT-02 & UNIT-03: WEB PLATFORMS -->
-        <div class="units-grid">
-          <article class="unit-card reveal">
-            <div class="panel-header">
-              <span class="unit-tag"><span class="sq ok"></span> UNIT-02 // WEB PLATFORM</span>
-              <span>SLOTSYNC.FUN</span>
-            </div>
-            <div class="monitor-bezel">
-              <div class="monitor-top">
-                <span class="monitor-url">https://slotsync.fun</span>
-                <button type="button" class="zoom-chip" data-lightbox="assets/slotsync.jpg" data-title="UNIT-02 // SlotSync — Real-Time Sports Arena Booking" data-cursor="ZOOM ⤢">INSPECT ⤢</button>
+      <!-- 02 & 03: Web Platforms -->
+      <div class="grid-2">
+        <article class="bento project-card reveal">
+          <div class="preview-wrap">
+            <div class="preview-frame" data-lightbox="assets/slotsync.jpg" data-title="SlotSync — Real-Time Sports Arena Booking">
+              <div class="preview-bar">
+                <div class="mac-dots"><span></span><span></span><span></span></div>
+                <span class="preview-url">slotsync.fun</span>
+                <span style="width:32px;"></span>
               </div>
-              <div class="monitor-screen" data-lightbox="assets/slotsync.jpg" data-title="UNIT-02 // SlotSync — Real-Time Sports Arena Booking" data-cursor="ZOOM ⤢">
-                <img src="assets/slotsync.jpg" alt="SlotSync Web Application Screenshot" loading="lazy" />
+              <div class="preview-img-box">
+                <img src="assets/slotsync.jpg" alt="SlotSync Web Application" loading="lazy" />
               </div>
             </div>
-            <div class="unit-body">
-              <h3 class="unit-heading" style="margin-top:0;">SlotSync — Sports Arena Booking</h3>
-              <p class="unit-copy">
-                Real-time booking engine for indoor cricket nets, panoramic padel courts, badminton, and FIFA-grade futsal arenas across Lahore, Karachi, and Islamabad—replacing manual chat bookings with instant slot discovery and operator management.
-              </p>
-              <div class="tag-row">
-                <span class="tag-chip">FULL-STACK WEB</span>
-                <span class="tag-chip">REAL-TIME SLOTS</span>
-                <span class="tag-chip">VENUE ADMIN</span>
-                <span class="tag-chip">PRODUCT LAUNCH</span>
-              </div>
-              <div class="unit-actions">
-                <a href="https://slotsync.fun" target="_blank" rel="noopener" class="hw-btn hw-btn-primary hw-btn-sm" data-cursor="OPEN ↗">LAUNCH SLOTSYNC ↗</a>
-                <button type="button" class="hw-btn hw-btn-outline hw-btn-sm" data-lightbox="assets/slotsync.jpg" data-title="SlotSync Web Interface">VIEW SCREEN</button>
-              </div>
+          </div>
+          <div class="project-body">
+            <div class="card-kicker">02 · Web Product</div>
+            <h3 class="card-title">SlotSync — Sports Arena Booking</h3>
+            <p class="card-copy">
+              Real-time booking platform for indoor cricket nets, panoramic padel courts, badminton, and FIFA-grade futsal arenas across Lahore, Karachi, and Islamabad—replacing manual chat bookings with instant slot discovery.
+            </p>
+            <div class="chip-row">
+              <span class="chip">Full-Stack Web</span>
+              <span class="chip">Live Availability</span>
+              <span class="chip">Venue Portal</span>
             </div>
-          </article>
+            <div class="action-row">
+              <a href="https://slotsync.fun" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit slotsync.fun ↗</a>
+              <button type="button" class="btn btn-ghost btn-sm" data-lightbox="assets/slotsync.jpg" data-title="SlotSync — Real-Time Sports Arena Booking">Inspect</button>
+            </div>
+          </div>
+        </article>
 
-          <article class="unit-card reveal">
-            <div class="panel-header">
-              <span class="unit-tag"><span class="sq ok"></span> UNIT-03 // CIVIC TECH</span>
-              <span>PLANT4FUTURE.SOCIAL</span>
-            </div>
-            <div class="monitor-bezel">
-              <div class="monitor-top">
-                <span class="monitor-url">https://plant4future.social</span>
-                <button type="button" class="zoom-chip" data-lightbox="assets/plant4future.jpg" data-title="UNIT-03 // Plant4Future.social — Lahore Urban Canopy Tracker" data-cursor="ZOOM ⤢">INSPECT ⤢</button>
+        <article class="bento project-card reveal">
+          <div class="preview-wrap">
+            <div class="preview-frame" data-lightbox="assets/plant4future.jpg" data-title="Plant4Future.social — Cooling Lahore">
+              <div class="preview-bar">
+                <div class="mac-dots"><span></span><span></span><span></span></div>
+                <span class="preview-url">plant4future.social</span>
+                <span style="width:32px;"></span>
               </div>
-              <div class="monitor-screen" data-lightbox="assets/plant4future.jpg" data-title="UNIT-03 // Plant4Future.social — Lahore Urban Canopy Tracker" data-cursor="ZOOM ⤢">
-                <img src="assets/plant4future.jpg" alt="Plant4Future.social Dashboard Screenshot" loading="lazy" />
+              <div class="preview-img-box">
+                <img src="assets/plant4future.jpg" alt="Plant4Future.social Dashboard" loading="lazy" />
               </div>
             </div>
-            <div class="unit-body">
-              <h3 class="unit-heading" style="margin-top:0;">Plant4Future.social — Cooling Lahore</h3>
-              <p class="unit-copy">
-                Grassroots urban tree-planting platform built alongside field drives across Pine Avenue, LDA Avenue Phase 1, and Bhoptian Green Belt. Publishes open sapling logs (20/75 pilot trees), tree guards, and transparent sponsorship tracking.
-              </p>
-              <div class="tag-row">
-                <span class="tag-chip">IMPACT DASHBOARD</span>
-                <span class="tag-chip">SPONSORSHIP FLOW</span>
-                <span class="tag-chip">LAHORE PILOT</span>
-                <span class="tag-chip">OPEN METRICS</span>
-              </div>
-              <div class="unit-actions">
-                <a href="https://plant4future.social" target="_blank" rel="noopener" class="hw-btn hw-btn-primary hw-btn-sm" data-cursor="OPEN ↗">LAUNCH PLANT4FUTURE ↗</a>
-                <button type="button" class="hw-btn hw-btn-outline hw-btn-sm" data-lightbox="assets/plant4future.jpg" data-title="Plant4Future.social Dashboard">VIEW SCREEN</button>
-              </div>
+          </div>
+          <div class="project-body">
+            <div class="card-kicker">03 · Civic Impact</div>
+            <h3 class="card-title">Plant4Future.social — Cooling Lahore</h3>
+            <p class="card-copy">
+              Grassroots urban canopy tracker launched alongside on-field Lahore plantation drives across Pine Avenue, LDA Avenue Phase 1, and Bhoptian Green Belt—publishing open logs for every sapling and guard.
+            </p>
+            <div class="chip-row">
+              <span class="chip">20 / 75 Pilot Trees</span>
+              <span class="chip">Sponsorship Flow</span>
+              <span class="chip">Open Data</span>
             </div>
-          </article>
-        </div>
+            <div class="action-row">
+              <a href="https://plant4future.social" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Visit plant4future.social ↗</a>
+              <button type="button" class="btn btn-ghost btn-sm" data-lightbox="assets/plant4future.jpg" data-title="Plant4Future.social — Cooling Lahore">Inspect</button>
+            </div>
+          </div>
+        </article>
+      </div>
 
-        <!-- UNIT-04: INTERACTIVE 4-DOF ROBOTIC ARM KINEMATICS SIMULATOR -->
-        <article id="robotic-arm" class="arm-bench reveal" data-category="hardware">
-          <div class="arm-canvas-col">
-            <div class="caliper-ruler">
-              <span>UNIT-04 // INTERACTIVE 4-DOF FORWARD KINEMATICS</span>
-              <span class="readout" id="armTeleLink">HC-05 MPU-6050 SYNC</span>
-            </div>
-            <div class="arm-canvas-stage" data-cursor="LIVE KINEMATICS">
+      <!-- 04: Interactive 4-DOF Robotic Arm Simulator -->
+        <article id="robotic-arm" class="bento arm-card reveal" data-category="hardware">
+          <div class="arm-left">
+            <div class="arm-stage">
               <canvas id="armCanvas"></canvas>
+              <div class="arm-hud">
+                <span class="hud-pill">End-Effector <strong id="armHudXY">0, 0 mm</strong></span>
+                <span class="hud-pill">PWM <strong id="armHudPwm">1500 µs</strong></span>
+                <span class="hud-pill">Base <strong id="armHudBase">90°</strong></span>
+                <span class="hud-pill ok">Link <strong>HC-05 9600</strong></span>
+              </div>
             </div>
-            <div class="arm-telemetry-strip">
-              <div class="arm-tele-cell"><span>END-EFFECTOR</span><strong id="armTeleXY">X:0mm Y:0mm</strong></div>
-              <div class="arm-tele-cell"><span>MG90S PWM</span><strong id="armTelePwm">1500 µs</strong></div>
-              <div class="arm-tele-cell"><span>WIRELESS LINK</span><strong style="color:var(--oled-ok)">HC-05 9600 BAUD</strong></div>
+            <div class="arm-presets">
+              <div class="seg" role="group" aria-label="Robotic arm preset poses">
+                <button type="button" class="active" data-arm-pose="auto">Auto Gesture</button>
+                <button type="button" data-arm-pose="home">Home</button>
+                <button type="button" data-arm-pose="reach">Reach</button>
+                <button type="button" data-arm-pose="wave">Wave</button>
+                <button type="button" data-arm-pose="pick">Pick</button>
+              </div>
             </div>
           </div>
 
-          <div class="arm-controls-col">
+          <div class="arm-right">
             <div>
-              <div class="unit-tag"><span class="sq"></span> UNIT-04 // EMBEDDED ROBOTICS</div>
-              <h3 class="unit-heading">Wireless Gesture-Controlled Robotic Arm</h3>
-              <p class="unit-copy">
-                Drag any physical servo fader below—or leave <strong>Auto Gesture</strong> running—to simulate real-time MPU-6050 hand pitch/roll kinematics. Pairs an Arduino Nano glove transmitter over HC-05 Bluetooth with an Arduino Uno receiver driving four MG90S servos on an isolated 5V 3A common-ground power rail.
+              <div class="card-kicker">04 · Embedded Robotics</div>
+              <h3 class="card-title">Wireless Gesture-Controlled 4-DOF Robotic Arm</h3>
+              <p class="card-copy">
+                Switch between animated gesture poses or drag the joint sliders to inspect real-time forward kinematics and end-effector motion trails. Pairs an Arduino Nano MPU-6050 glove over HC-05 Bluetooth to an Arduino Uno driving four MG90S servos on an isolated 5V 3A common-ground rail.
               </p>
             </div>
-
-            <div class="fader-group">
-              <div class="fader-row">
-                <div class="fader-head"><span>SERVO 01 // BASE YAW (D5)</span><span class="f-val" id="valBase">90°</span></div>
-                <input type="range" id="faderBase" class="hw-fader" min="15" max="165" value="90" data-cursor="DRAG FADER" />
+            <div class="sliders-box">
+              <div class="slider-row">
+                <div class="slider-meta"><span>Base Yaw (Pin D5)</span><span class="val" id="armBaseVal">90°</span></div>
+                <input type="range" id="armBase" class="modern-range" min="15" max="165" value="90" aria-label="Base yaw angle" />
               </div>
-              <div class="fader-row">
-                <div class="fader-head"><span>SERVO 02 // SHOULDER PITCH</span><span class="f-val" id="valShoulder">58°</span></div>
-                <input type="range" id="faderShoulder" class="hw-fader" min="20" max="135" value="58" data-cursor="DRAG FADER" />
+              <div class="slider-row">
+                <div class="slider-meta"><span>Shoulder Pitch</span><span class="val" id="armShoulderVal">60°</span></div>
+                <input type="range" id="armShoulder" class="modern-range" min="20" max="135" value="60" aria-label="Shoulder pitch angle" />
               </div>
-              <div class="fader-row">
-                <div class="fader-head"><span>SERVO 03 // ELBOW ANGLE (D6)</span><span class="f-val" id="valElbow">68°</span></div>
-                <input type="range" id="faderElbow" class="hw-fader" min="25" max="155" value="68" data-cursor="DRAG FADER" />
+              <div class="slider-row">
+                <div class="slider-meta"><span>Elbow Angle (Pin D6)</span><span class="val" id="armElbowVal">76°</span></div>
+                <input type="range" id="armElbow" class="modern-range" min="25" max="155" value="76" aria-label="Elbow joint angle" />
               </div>
-            </div>
-
-            <div class="unit-actions">
-              <button type="button" id="armAutoBtn" class="hw-btn hw-btn-primary hw-btn-sm">AUTO GESTURE: ON</button>
-              <button type="button" id="armResetBtn" class="hw-btn hw-btn-outline hw-btn-sm">HOME ZERO</button>
             </div>
           </div>
         </article>
-      </section>
+    </section>
 
-      <!-- SECTION 02: INTERACTIVE 8-CHANNEL HARDENING BREAKER PANEL -->
-      <section id="security" class="section-block">
-        <div class="sec-head reveal">
+    <!-- 8-LAYER SECURITY HARDENING SPLIT-PANE EXPLORER -->
+    <section id="security" class="section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Defense in Depth · AWS EC2</div>
+          <h2 class="section-title">Eight-layer <em>server hardening.</em></h2>
+        </div>
+        <p class="section-desc">Select any control to review the Ubuntu 26.04 LTS configuration path, verification command, and live result.</p>
+      </div>
+
+      <div class="bento hardening-split reveal">
+        <div class="hardening-list" role="tablist" aria-label="Security hardening controls">
+          <button type="button" class="h-tab active" role="tab"><span class="h-tab-left"><span class="h-num">01</span><span class="h-name">OS Patching &amp; Auto-Updates</span></span><span class="h-check">✓</span></button>
+          <button type="button" class="h-tab" role="tab"><span class="h-tab-left"><span class="h-num">02</span><span class="h-name">SSH Key-Only Hardening</span></span><span class="h-check">✓</span></button>
+          <button type="button" class="h-tab" role="tab"><span class="h-tab-left"><span class="h-num">03</span><span class="h-name">UFW Host Firewall</span></span><span class="h-check">✓</span></button>
+          <button type="button" class="h-tab" role="tab"><span class="h-tab-left"><span class="h-num">04</span><span class="h-name">Fail2Ban Intrusion Jail</span></span><span class="h-check">✓</span></button>
+          <button type="button" class="h-tab" role="tab"><span class="h-tab-left"><span class="h-num">05</span><span class="h-name">Service Minimization</span></span><span class="h-check">✓</span></button>
+          <button type="button" class="h-tab" role="tab"><span class="h-tab-left"><span class="h-num">06</span><span class="h-name">Kernel &amp; sysctl Tuning</span></span><span class="h-check">✓</span></button>
+          <button type="button" class="h-tab" role="tab"><span class="h-tab-left"><span class="h-num">07</span><span class="h-name">Least-Privilege Permissions</span></span><span class="h-check">✓</span></button>
+          <button type="button" class="h-tab" role="tab"><span class="h-tab-left"><span class="h-num">08</span><span class="h-name">Log Rotation &amp; Port Audit</span></span><span class="h-check">✓</span></button>
+        </div>
+
+        <div class="hardening-detail">
           <div>
-            <div class="sec-index">02 // DEFENSE-IN-DEPTH AUDIT PANEL</div>
-            <h2 class="sec-title">Eight-channel <em>server hardening.</em></h2>
-          </div>
-          <p class="sec-desc">Click any channel breaker below to inspect the exact Ubuntu 26.04 LTS configuration path, verification command, and live result protecting this EC2 host.</p>
-        </div>
-
-        <div class="breaker-panel reveal">
-          <div class="panel-header">
-            <span class="unit-tag"><span class="sq ok"></span> UNIT-05 // AWS EC2 SECURITY PATCH-BAY [i-0d21b55fa9f9a44c6]</span>
-            <span>ALL 8 BREAKERS ARMED</span>
-          </div>
-          <div class="breaker-grid">
-            <button type="button" class="breaker-btn active" data-cursor="INSPECT CH-01">
-              <div class="br-top"><span>CH-01</span><span class="br-led"></span></div>
-              <div class="br-name">Auto-Patching</div>
-              <div class="br-sub">unattended-upgrades</div>
-            </button>
-            <button type="button" class="breaker-btn" data-cursor="INSPECT CH-02">
-              <div class="br-top"><span>CH-02</span><span class="br-led"></span></div>
-              <div class="br-name">SSH Key-Only</div>
-              <div class="br-sub">00-hardening.conf</div>
-            </button>
-            <button type="button" class="breaker-btn" data-cursor="INSPECT CH-03">
-              <div class="br-top"><span>CH-03</span><span class="br-led"></span></div>
-              <div class="br-name">Host Firewall</div>
-              <div class="br-sub">UFW 22 &amp; 80 only</div>
-            </button>
-            <button type="button" class="breaker-btn" data-cursor="INSPECT CH-04">
-              <div class="br-top"><span>CH-04</span><span class="br-led"></span></div>
-              <div class="br-name">Fail2Ban Jail</div>
-              <div class="br-sub">systemd sshd ban</div>
-            </button>
-            <button type="button" class="breaker-btn" data-cursor="INSPECT CH-05">
-              <div class="br-top"><span>CH-05</span><span class="br-led"></span></div>
-              <div class="br-name">Service Pruning</div>
-              <div class="br-sub">ModemMgr / udisks2</div>
-            </button>
-            <button type="button" class="breaker-btn" data-cursor="INSPECT CH-06">
-              <div class="br-top"><span>CH-06</span><span class="br-led"></span></div>
-              <div class="br-name">Kernel sysctl</div>
-              <div class="br-sub">13 IPv4/Kernel rules</div>
-            </button>
-            <button type="button" class="breaker-btn" data-cursor="INSPECT CH-07">
-              <div class="br-top"><span>CH-07</span><span class="br-led"></span></div>
-              <div class="br-name">Least Privilege</div>
-              <div class="br-sub">chmod 700 / 600 / 750</div>
-            </button>
-            <button type="button" class="breaker-btn" data-cursor="INSPECT CH-08">
-              <div class="br-top"><span>CH-08</span><span class="br-led"></span></div>
-              <div class="br-name">Logs &amp; Ports</div>
-              <div class="br-sub">logrotate + ss audit</div>
-            </button>
-          </div>
-          <div class="breaker-readout">
-            <div>
-              <div class="br-readout-title" id="brTitle">CH-01 // OS Patching &amp; Unattended Security Updates</div>
-              <p class="br-readout-desc" id="brDesc"></p>
+            <div class="h-detail-head">
+              <span class="card-kicker" id="hDetailKicker" style="margin:0;">Control 01 of 08</span>
+              <span class="h-badge-pass">Verified on EC2</span>
             </div>
-            <div class="br-readout-code" id="brCode"></div>
+            <h3 class="card-title" id="hDetailTitle">OS Patching &amp; Automatic Security Updates</h3>
+            <p class="card-copy" id="hDetailDesc"></p>
+          </div>
+
+          <div class="code-card">
+            <div class="code-head">
+              <span id="hDetailPath">/etc/apt/apt.conf.d/20auto-upgrades</span>
+              <button type="button" class="copy-mini" id="hCopyBtn">Copy</button>
+            </div>
+            <div class="code-body" id="hDetailCode"></div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- SECTION 03: RECESSED OLED UBUNTU OPERATIONS CONSOLE -->
-      <section id="console" class="section-block">
-        <div class="sec-head reveal">
-          <div>
-            <div class="sec-index">03 // LIVE SERVER OPERATIONS CONSOLE</div>
-            <h2 class="sec-title">Query the <em>Ubuntu host</em> directly.</h2>
-          </div>
-          <p class="sec-desc">Press any hardware macro key or type commands (try <code style="font-family:var(--font-mono);color:var(--accent)">health</code> or <code style="font-family:var(--font-mono);color:var(--accent)">theme</code>) to test the container stack live.</p>
+    <!-- MODERN OPERATIONS CONSOLE -->
+    <section id="console" class="section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Interactive Telemetry</div>
+          <h2 class="section-title">Query the <em>Ubuntu host.</em></h2>
         </div>
+        <p class="section-desc">Run quick presets or type commands like <code style="font-family:var(--font-mono);color:var(--accent);">health</code>, <code style="font-family:var(--font-mono);color:var(--accent);">neofetch</code>, or <code style="font-family:var(--font-mono);color:var(--accent);">theme</code>.</p>
+      </div>
 
-        <div class="console-chassis reveal">
-          <div class="console-oled">
-            <div class="console-head">
-              <span>SSH // ubuntu@16.178.205.66 (ED25519 KEY-ONLY)</span>
-              <span style="color:var(--oled-ok)">● PORTFOLIO-SITE :80 ACTIVE</span>
-            </div>
-            <div class="console-body" id="consoleBody">
-              <div class="t-line t-dim">Welcome to Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-1021-aws x86_64)</div>
-              <div class="t-line"><span class="t-ok">●</span> MI-01 Field Console mounted. Container <span class="t-cmd">portfolio:1.0</span> serving HTTP 200.</div>
-              <div class="t-line t-dim">Type 'help' or press a tactile macro key below to inspect live telemetry.</div>
-            </div>
-            <div class="console-input-row">
-              <span class="console-prompt">ubuntu@aws-ec2:~$</span>
-              <input type="text" id="consoleInput" class="console-input" placeholder="help | neofetch | health | docker ps | ufw status | theme" autocomplete="off" />
-            </div>
+      <div class="bento console-bento reveal">
+        <div class="console-shell">
+          <div class="console-top">
+            <div class="mac-dots"><span></span><span></span><span></span></div>
+            <span>ubuntu@16.178.205.66 · SSH Key-Only</span>
+            <span style="color:#34D399;">● portfolio-site :80</span>
           </div>
-          <div class="macro-keys">
-            <button type="button" class="macro-key" data-cmd="neofetch">NEOFETCH</button>
-            <button type="button" class="macro-key" data-cmd="health">LIVE HEALTH PING</button>
-            <button type="button" class="macro-key" data-cmd="docker ps">DOCKER PS</button>
-            <button type="button" class="macro-key" data-cmd="ufw status">UFW STATUS</button>
-            <button type="button" class="macro-key" data-cmd="fail2ban">FAIL2BAN</button>
-            <button type="button" class="macro-key" data-cmd="sysctl">SYSCTL</button>
-            <button type="button" class="macro-key" data-cmd="cron">CRONTAB</button>
-            <button type="button" class="macro-key" data-cmd="projects">PROJECTS</button>
-            <button type="button" class="macro-key" data-cmd="theme">FLIP CHASSIS</button>
-            <button type="button" class="macro-key" data-cmd="clear">CLEAR</button>
+          <div class="console-out" id="consoleOut">
+            <div class="t-line t-dim">Ubuntu 26.04.1 LTS (GNU/Linux 7.0.0-1021-aws x86_64)</div>
+            <div class="t-line"><span class="t-ok">✓</span> Container <span class="t-cmd">portfolio:1.0</span> (nginx:alpine) serving HTTP 200 on port 80.</div>
+            <div class="t-line t-dim">Type 'help' or pick a quick command below.</div>
+          </div>
+          <div class="console-input-bar">
+            <span class="t-prompt-txt" style="font-family:var(--font-mono);font-size:0.78rem;white-space:nowrap;">ubuntu@ec2:~$</span>
+            <input type="text" id="consoleInput" class="console-input" placeholder="Try help, health, docker ps, ufw status, or theme..." autocomplete="off" />
           </div>
         </div>
-      </section>
+        <div class="cmd-pills">
+          <button type="button" class="cmd-pill" data-cmd="neofetch">neofetch</button>
+          <button type="button" class="cmd-pill" data-cmd="health">health</button>
+          <button type="button" class="cmd-pill" data-cmd="docker ps">docker ps</button>
+          <button type="button" class="cmd-pill" data-cmd="ufw status">ufw status</button>
+          <button type="button" class="cmd-pill" data-cmd="fail2ban">fail2ban</button>
+          <button type="button" class="cmd-pill" data-cmd="sysctl">sysctl</button>
+          <button type="button" class="cmd-pill" data-cmd="cron">cron</button>
+          <button type="button" class="cmd-pill" data-cmd="projects">projects</button>
+          <button type="button" class="cmd-pill" data-cmd="theme">theme</button>
+          <button type="button" class="cmd-pill" data-cmd="clear">clear</button>
+        </div>
+      </div>
+    </section>
 
-      <!-- SECTION 04: CORE ENGINEERING DISCIPLINES -->
-      <section class="section-block">
-        <div class="sec-head reveal">
-          <div>
-            <div class="sec-index">04 // CAPABILITY MATRIX</div>
-            <h2 class="sec-title">Three disciplines, <em>one workflow.</em></h2>
+    <!-- CORE CAPABILITIES -->
+    <section class="section">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-kicker">Core Disciplines</div>
+          <h2 class="section-title">Three domains, <em>one stack.</em></h2>
+        </div>
+        <a href="about.html" class="btn btn-secondary btn-sm">About &amp; Timeline →</a>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="bento cap-card">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
           </div>
-          <a href="about.html" class="hw-btn hw-btn-outline hw-btn-sm">READ FULL DOSSIER →</a>
+          <h3>Linux, Docker &amp; Cloud</h3>
+          <p>AWS EC2 provisioning, lightweight nginx:alpine Docker images, Bash &amp; Cron automation, UFW, Fail2Ban, logrotate, and sysctl tuning.</p>
         </div>
 
-        <div class="disciplines-grid reveal">
-          <div class="disc-cell">
-            <span class="disc-num">DISC-01 // SYSTEMS &amp; CLOUD</span>
-            <h3>Linux, Docker &amp; AWS</h3>
-            <p>Ubuntu server administration, EC2 security groups, multi-stage Docker Nginx builds, Bash &amp; Cron operations, UFW, Fail2Ban, and kernel sysctl hardening.</p>
-            <div class="vu-meter">
-              <div class="vu-head"><span>BENCH LEVEL</span><span>11 / 12</span></div>
-              <div class="vu-bars">
-                <span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span>
-                <span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span>
-                <span class="vu-seg lit"></span><span class="vu-seg lit hot"></span><span class="vu-seg lit hot"></span><span class="vu-seg"></span>
-              </div>
-            </div>
+        <div class="bento cap-card">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
           </div>
-
-          <div class="disc-cell">
-            <span class="disc-num">DISC-02 // HARDWARE &amp; ROBOTICS</span>
-            <h3>PCB Design &amp; Embedded</h3>
-            <p>KiCad 10 schematics &amp; through-hole routing, power electronics (LM723/TIP41C), Arduino Nano/Uno, MPU-6050 IMUs, HC-05 Bluetooth, and SOLIDWORKS CAD.</p>
-            <div class="vu-meter">
-              <div class="vu-head"><span>BENCH LEVEL</span><span>11 / 12</span></div>
-              <div class="vu-bars">
-                <span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span>
-                <span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span>
-                <span class="vu-seg lit"></span><span class="vu-seg lit hot"></span><span class="vu-seg lit hot"></span><span class="vu-seg"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="disc-cell">
-            <span class="disc-num">DISC-03 // SOFTWARE &amp; PRODUCTS</span>
-            <h3>Web Apps &amp; Python</h3>
-            <p>Bespoke responsive interfaces, full-stack web products (SlotSync, Plant4Future), Python scripting, kinematics modeling, data visualization, and Git workflows.</p>
-            <div class="vu-meter">
-              <div class="vu-head"><span>BENCH LEVEL</span><span>10 / 12</span></div>
-              <div class="vu-bars">
-                <span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span>
-                <span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span><span class="vu-seg lit"></span>
-                <span class="vu-seg lit"></span><span class="vu-seg lit hot"></span><span class="vu-seg"></span><span class="vu-seg"></span>
-              </div>
-            </div>
-          </div>
+          <h3>PCB &amp; Embedded Robotics</h3>
+          <p>KiCad 10 through-hole PCB layout, power regulation (LM723/TIP41C), Arduino Nano/Uno, MPU-6050 IMUs, HC-05 Bluetooth, and SOLIDWORKS.</p>
         </div>
-      </section>
-    </div>
+
+        <div class="bento cap-card">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <h3>Web Apps &amp; Python</h3>
+          <p>Responsive modern interfaces, shipped platforms (SlotSync, Plant4Future.social), Python scripting, robotics kinematics, and clean Git workflows.</p>
+        </div>
+      </div>
+    </section>
   </main>
   <footer class="site-footer">
-    <div class="footer-inner">
-      <div>
-        <strong>MI-01 // MUHAMMAD IBRAHIM (70182043)</strong> — DOCKER <span style="color:var(--accent)">nginx:alpine</span> ON HARDENED AWS EC2 UBUNTU 26.04 LTS
-      </div>
+    <div class="container footer-row">
+      <div>© 2026 <strong>Muhammad Ibrahim</strong> (70182043) · Containerized on hardened AWS EC2 (16.178.205.66)</div>
       <div class="footer-links">
-        <a href="index.html">01 INDEX</a>
-        <a href="projects.html">02 BUILDS</a>
-        <a href="about.html">03 DOSSIER</a>
-        <a href="contact.html">04 SIGNAL</a>
-        <a href="https://github.com/Ibrahim-Mohal/linux-fundamentals-project-70182043" target="_blank" rel="noopener">GITHUB ↗</a>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Builds</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="https://github.com/Ibrahim-Mohal/linux-fundamentals-project-70182043" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </div>
   </footer>
 
-  <!-- Full-Resolution Inspection Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <div class="lightbox-frame">
-      <div class="lightbox-bar">
-        <span id="lightboxTitle">INSPECTION VIEW</span>
-        <button type="button" class="lightbox-close" id="lightboxClose">CLOSE [ESC]</button>
+  <!-- Full-Resolution Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image inspection">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <span id="lightboxTitle">Inspection View</span>
+        <button type="button" class="lightbox-close" id="lightboxClose">Close</button>
       </div>
-      <img id="lightboxImg" src="" alt="Full resolution inspection" />
+      <img id="lightboxImg" src="" alt="Enlarged project preview" />
     </div>
   </div>
 
