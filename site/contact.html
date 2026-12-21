@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="stone">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 SIGNAL // Contact Muhammad Ibrahim</title>
+  <meta name="description" content="Direct contact coordinates and message transmission console for Muhammad Ibrahim." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="scroll-rail"><div class="scroll-rail-fill" id="scrollFill"></div></div>
+  <div class="reticle-cursor" id="reticleCursor" aria-hidden="true">
+    <div class="reticle-dot"></div>
+    <div class="reticle-label" id="reticleLabel">INSPECT</div>
+  </div>
+  <header class="topbar-wrap">
+    <div class="topbar">
+      <a href="index.html" class="brand" data-cursor="HOME">
+        <img src="assets/logo.svg" alt="MI-01 Logo" />
+        <div class="brand-text">
+          <span class="brand-name">MUHAMMAD IBRAHIM</span>
+          <span class="brand-sub" data-lahore-clock>LHE --:--:-- PKT</span>
+        </div>
+      </a>
+
+      <nav class="nav-rack" aria-label="Primary">
+        <div class="nav-segmented">
+          <a href="index.html"><span class="nav-num">01</span>INDEX</a>
+          <a href="projects.html"><span class="nav-num">02</span>BUILDS</a>
+          <a href="about.html"><span class="nav-num">03</span>DOSSIER</a>
+          <a href="contact.html" class="active"><span class="nav-num">04</span>SIGNAL</a>
+        </div>
+      </nav>
+
+      <div class="topbar-controls">
+        <a href="index.html#console" class="live-led-pill" data-cursor="CONSOLE" title="Live AWS EC2 /health.txt Telemetry">
+          <span class="led-dot"></span>
+          <span data-health-status>PINGING...</span>
+        </a>
+        <button type="button" class="hw-switch" id="sfxSwitch" data-cursor="AUDIO" title="Toggle mechanical switch sounds">
+          <span class="sw-dot"></span>
+          <span id="sfxLabel" class="hide-xs">SFX: ON</span>
+        </button>
+        <button type="button" class="hw-switch" id="themeSwitch" data-cursor="CHASSIS" title="Toggle Stone Industrial / PCB Solder-Mask theme">
+          <span class="sw-dot"></span>
+          <span id="themeLabel">STONE</span>
+        </button>
+        <button type="button" class="menu-btn" id="menuBtn">MENU</button>
+      </div>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="index.html">01 // INDEX</a>
+      <a href="projects.html">02 // BUILDS</a>
+      <a href="about.html">03 // DOSSIER</a>
+      <a href="contact.html" class="active">04 // SIGNAL</a>
+    </div>
+  </header>
+
+  <main style="padding-top:34px;">
+    <div class="chassis">
+      <section class="section-block">
+        <div class="sec-head reveal visible">
+          <div>
+            <div class="sec-index">04 // SIGNAL TRANSMISSION</div>
+            <h1 class="sec-title">Open a <em>direct channel.</em></h1>
+          </div>
+          <p class="sec-desc">Available for embedded hardware builds, robotics collaborations, Linux/cloud infrastructure, and full-stack web products.</p>
+        </div>
+
+        <div class="contact-chassis reveal visible">
+          <div class="contact-col left">
+            <div class="unit-tag" style="margin-bottom:18px;"><span class="sq ok"></span> DIRECT COORDINATES</div>
+
+            <div class="coord-row">
+              <div>
+                <div class="coord-lbl">GITHUB PROFILE</div>
+                <div class="coord-val">github.com/Ibrahim-Mohal</div>
+              </div>
+              <button type="button" class="hw-btn hw-btn-outline hw-btn-sm" data-copy="https://github.com/Ibrahim-Mohal">COPY</button>
+            </div>
+
+            <div class="coord-row">
+              <div>
+                <div class="coord-lbl">PROJECT REPOSITORY</div>
+                <div class="coord-val">linux-fundamentals-project-70182043</div>
+              </div>
+              <button type="button" class="hw-btn hw-btn-outline hw-btn-sm" data-copy="https://github.com/Ibrahim-Mohal/linux-fundamentals-project-70182043">COPY</button>
+            </div>
+
+            <div class="coord-row">
+              <div>
+                <div class="coord-lbl">LIVE AWS EC2 ENDPOINT</div>
+                <div class="coord-val">http://16.178.205.66</div>
+              </div>
+              <button type="button" class="hw-btn hw-btn-outline hw-btn-sm" data-copy="http://16.178.205.66">COPY</button>
+            </div>
+
+            <div class="coord-row">
+              <div>
+                <div class="coord-lbl">OPERATIONAL BASE</div>
+                <div class="coord-val">Lahore, Pakistan (UTC+5)</div>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ok);font-weight:700;">● ONLINE</span>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;">
+              <a href="https://github.com/Ibrahim-Mohal" target="_blank" rel="noopener" class="hw-btn hw-btn-primary hw-btn-sm">GITHUB ↗</a>
+              <a href="https://slotsync.fun" target="_blank" rel="noopener" class="hw-btn hw-btn-outline hw-btn-sm">SLOTSYNC ↗</a>
+              <a href="https://plant4future.social" target="_blank" rel="noopener" class="hw-btn hw-btn-outline hw-btn-sm">PLANT4FUTURE ↗</a>
+            </div>
+          </div>
+
+          <div class="contact-col">
+            <div class="unit-tag" style="margin-bottom:18px;"><span class="sq"></span> TRANSMIT MESSAGE</div>
+            <form id="contactForm">
+              <div class="field-group">
+                <label for="name">OPERATOR / YOUR NAME</label>
+                <input id="name" type="text" class="field-input" placeholder="e.g. Ali Raza" required />
+              </div>
+              <div class="field-group">
+                <label for="email">RETURN EMAIL</label>
+                <input id="email" type="email" class="field-input" placeholder="you@domain.com" required />
+              </div>
+              <div class="field-group">
+                <label for="message">SIGNAL PAYLOAD</label>
+                <textarea id="message" class="field-input" placeholder="Describe the hardware, robotics, web, or Linux build you want to discuss..." required></textarea>
+              </div>
+              <button type="submit" class="hw-btn hw-btn-primary" style="width:100%;">TRANSMIT SIGNAL →</button>
+              <div class="form-msg" id="formMsg"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>MI-01 // MUHAMMAD IBRAHIM (70182043)</strong> — DOCKER <span style="color:var(--accent)">nginx:alpine</span> ON HARDENED AWS EC2 UBUNTU 26.04 LTS
+      </div>
+      <div class="footer-links">
+        <a href="index.html">01 INDEX</a>
+        <a href="projects.html">02 BUILDS</a>
+        <a href="about.html">03 DOSSIER</a>
+        <a href="contact.html">04 SIGNAL</a>
+        <a href="https://github.com/Ibrahim-Mohal/linux-fundamentals-project-70182043" target="_blank" rel="noopener">GITHUB ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Resolution Inspection Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <span id="lightboxTitle">INSPECTION VIEW</span>
+        <button type="button" class="lightbox-close" id="lightboxClose">CLOSE [ESC]</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Full resolution inspection" />
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
